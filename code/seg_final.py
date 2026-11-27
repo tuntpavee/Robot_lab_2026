@@ -1,19 +1,17 @@
 import cv2
 import numpy as np
-from google import genai
 from ultralytics import YOLO
 from PIL import Image
 from sklearn.metrics import confusion_matrix, classification_report
 import pandas as pd
 import os
+from common import MODEL_PATH, get_source, read_frames, get_gemini_client
 
-# 1. Initialize Gemini Client
-# Ensure your API key is correct
-client = genai.Client(api_key="AIzaSyC4CnjfJtxRxUeigDqP_JN7QCheqoS0530")
+# 1. Initialize Gemini Client (reads the GEMINI_API_KEY environment variable)
+client = get_gemini_client()
 
 # 2. Load YOLO
-model = YOLO("yolo26n-seg.pt")
-cap = cv2.VideoCapture(0)
+model = YOLO(MODEL_PATH)
 
 # Tracking for Confusion Matrix
 y_true = []
@@ -29,9 +27,7 @@ print("Controls:")
 print("  'c' -> Capture & Validate (Tell the AI if it's right for the matrix)")
 print("  'q' -> Quit, analyze the last object with Gemini, and show Report")
 
-while True:
-    ret, frame = cap.read()
-    if not ret: break
+for frame, is_still in read_frames(get_source()):
 
     # Run YOLO
     results = model(frame, stream=False, verbose=False)
@@ -67,10 +63,10 @@ while True:
 
     # Show the live feed
     cv2.imshow("YOLO + Gemini Link", annotated_frame)
-    key = cv2.waitKey(1) & 0xFF
+    key = cv2.waitKey(0 if is_still else 1) & 0xFF
 
     # --- VALIDATION STEP ---
-    if key == ord('c') and len(results[0].boxes) > 0:
+    if key == ord('c') and results[0].boxes is not None and len(results[0].boxes) > 0:
         print(f"\n[VALIDATION] YOLO thinks this is: {captured_class}")
         actual = input(f"What is this actually? (Press Enter if {captured_class} is correct): ").strip()
         
@@ -83,13 +79,15 @@ while True:
     elif key == ord('q'):
         break
 
-cap.release()
 cv2.destroyAllWindows()
 
 # ---------------------------------------------------------
 # SECTION 2: SENDING ARRAY & IMAGE TO GEMINI
 # ---------------------------------------------------------
-if captured_rgb_crop is not None and captured_mask_crop is not None and captured_rgb_crop.size > 0:
+if client is None:
+    print("\n[SYSTEM] Skipping Gemini analysis (no API key).")
+
+elif captured_rgb_crop is not None and captured_mask_crop is not None and captured_rgb_crop.size > 0:
     print(f"\n[SYSTEM] Analyzing last captured object: {captured_class} with Gemini...")
 
     # 1. Convert Color Image for Gemini

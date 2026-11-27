@@ -2,17 +2,15 @@ from ultralytics import YOLO
 import cv2
 import matplotlib.pyplot as plt
 import numpy as np
+from common import MODEL_PATH, get_source, read_frames
 
-model = YOLO("yolo26n-seg.pt")
-cap = cv2.VideoCapture(0)
+model = YOLO(MODEL_PATH)
 
 # Setup Matplotlib for a separate "analysis" window
 plt.ion() # Turn on interactive mode
 fig, ax = plt.subplots()
 
-while True:
-    ret, frame = cap.read()
-    if not ret: break
+for frame, is_still in read_frames(get_source()):
 
     # Inference
     results = model(frame, stream=False) # stream=False for easier single-frame access
@@ -37,10 +35,9 @@ while True:
         # 3. Live OpenCV Pop-up
         cv2.imshow("OpenCV Live Feed", r.plot())
 
-    if cv2.waitKey(1) & 0xFF == ord('q'):
+    if cv2.waitKey(0 if is_still else 1) & 0xFF == ord('q'):
         break
 
-cap.release()
 cv2.destroyAllWindows()
 plt.ioff()
 plt.show()

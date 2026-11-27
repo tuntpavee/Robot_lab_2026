@@ -1,0 +1,59 @@
+{
+  "model": "gemini-3-flash-preview",
+  "results": [
+    {
+      "image": "bus",
+      "yolo_class": "person",
+      "confidence": 0.92,
+      "gemini": "The object is a person standing outdoors with arms crossed, wearing a textured, cream-colored fleece coat, blue jeans, and tan sneakers. \n\nThe segmentation mask is partially accurate but incomplete. It captures the main torso and legs well; however, it fails to include the top of the person's head and hair. There is also minor clipping at the very bottom of the shoes.\n\nThe classification of the object as a 'person' is correct."
+    },
+    {
+      "image": "dog",
+      "yolo_class": "dog",
+      "confidence": 0.48,
+      "gemini": "The object is a dog with dense, curly, light-brown fur, likely a poodle or similar breed. It is curled up in a resting position atop a pile of footwear, including red flip-flops and white sneakers. The segmentation mask is highly accurate, precisely following the textured silhouette of the animal's curly fur and covering the visible body mass effectively. The classification of the object as a 'dog' is correct."
+    },
+    {
+      "image": "elephant",
+      "yolo_class": "elephant",
+      "confidence": 0.58,
+      "gemini": "The object is a live elephant, partially obscured by dense foliage and seen from the rear. It appears to be carrying a howdah or equipment on its back. The classification of 'elephant' is **correct**, as evidenced by the characteristic grey, wrinkled skin texture and anatomical shape.\n\nThe segmentation mask is only moderately accurate. While it captures the main visible bulk of the body, it **misses** the equipment on the back and the tail extending to the right. Additionally, the bottom edge of the mask incorrectly includes some of the surrounding foliage. Overall, the mask identifies the primary mass but fails to cover significant peripheral details."
+    },
+    {
+      "image": "food_bowls",
+      "yolo_class": "broccoli",
+      "confidence": 0.79,
+      "gemini": "The object consists of fresh, cooked broccoli florets with a vibrant green color and a moist, glistening texture. \n\nThe segmentation mask accurately follows the contours of the primary cluster of broccoli. However, it is incomplete as it misses the smaller, separate piece of broccoli floret visible at the bottom left of the image. \n\nThe classification of the object as 'broccoli' is correct."
+    },
+    {
+      "image": "giraffes",
+      "yolo_class": "giraffe",
+      "confidence": 0.94,
+      "gemini": "The giraffe is standing in an outdoor enclosure, exhibiting a healthy, distinct reticulated pattern. Its posture is upright, with its neck angled upward and toward the left.\n\nThe classification of 'giraffe' is correct. However, the segmentation mask is only partially accurate. While it covers the main torso and neck, it incorrectly includes a horizontal tree branch in the background to the right of the neck. Additionally, the mask lacks detail on the legs, merging them into blocky shapes, and fails to precisely capture the thin tail, instead producing a blunt protrusion. Overall, it misses the finer extremities and incorporates environmental clutter."
+    },
+    {
+      "image": "horses",
+      "yolo_class": "horse",
+      "confidence": 0.69,
+      "gemini": "The object is a white horse in a dynamic, rearing position during a performance. It is equipped with a saddle and is being handled by a rider. The classification as a 'horse' is correct.\n\nThe segmentation mask accurately identifies the general silhouette but lacks precision. It incorrectly merges the rider and saddle into the horse\u2019s mask, treating them as a single entity. Furthermore, the mask is coarse, missing the definition of the front legs and the fine texture of the mane and tail. While the overall posture is captured, the inclusion of the rider makes the segmentation technically inaccurate for the specific 'horse' class."
+    },
+    {
+      "image": "umbrella",
+      "yolo_class": "person",
+      "confidence": 0.95,
+      "gemini": "The object is a person (a woman) in good condition, smiling and holding a pink umbrella while wearing a floral swimsuit. The classification as 'person' is correct.\n\nThe segmentation mask accurately captures the woman's head, torso, and arms. However, it is incomplete as it misses the umbrella she is holding and the handle visible in her hand. Additionally, the mask slightly clips the bottom right edge of her arm. While the primary human figure is well-defined, the exclusion of the handheld accessory makes the mask technically incomplete for the full scene involving the person."
+    },
+    {
+      "image": "vase",
+      "yolo_class": "vase",
+      "confidence": 0.89,
+      "gemini": "The object is a white, fluted, pedestal-style container in excellent condition, currently holding a dense arrangement of flowers. \n\nThe segmentation mask accurately identifies the main body and base of the object. however, it is slightly incomplete at the top; the mask follows the irregular boundary of the flowers rather than the actual rim of the container, missing the upper edges of the vessel.\n\nThe class 'vase' is correct, as the object is serving as a floral container. More specifically, it can be described as a garden urn or planter, but 'vase' remains a valid functional classification."
+    },
+    {
+      "image": "zebra",
+      "yolo_class": "zebra",
+      "confidence": 0.95,
+      "gemini": "The object is a healthy zebra shown grazing in a grassy environment. Its characteristic fine black and white stripe pattern, typical of a Grevy's zebra, is clearly visible. \n\nThe classification of 'zebra' is correct. \n\nThe segmentation mask accurately covers the main body, head, and visible front legs within the crop. However, it is slightly imprecise as it misses the finer details and protrusions of the mane along the neck and back, smoothing over those textured areas. Despite this minor exclusion of the hair, the mask accurately reflects the overall silhouette of the animal."
+    }
+  ]
+}

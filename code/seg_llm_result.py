@@ -15,7 +15,7 @@ captured_rgb_crop = None
 captured_mask_crop = None
 captured_class = "Unknown"
 
-print("--- YIMBOT VISION SYSTEM ---")
+print("--- ROBOT LAB: YOLO + GEMINI SEGMENTATION ---")
 print("Press 'q' to capture the current object and analyze its array/shape.")
 
 for frame, is_still in read_frames(get_source()):

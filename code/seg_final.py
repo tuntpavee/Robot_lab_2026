@@ -22,7 +22,7 @@ captured_rgb_crop = None
 captured_mask_crop = None
 captured_class = "Unknown"
 
-print("--- YIMBOT VISION SYSTEM ---")
+print("--- ROBOT LAB: YOLO + GEMINI SEGMENTATION ---")
 print("Controls:")
 print("  'c' -> Capture & Validate (Tell the AI if it's right for the matrix)")
 print("  'q' -> Quit, analyze the last object with Gemini, and show Report")

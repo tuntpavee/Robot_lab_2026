@@ -1,6 +1,6 @@
-# Robot_lab_2026: YIMBOT Vision System
+# Robot_lab_2026: Object Segmentation with YOLO + Gemini
 
-Robot perception with **YOLO instance segmentation + Gemini**. A camera feed (or images / video) runs through **YOLO26n-seg**, which finds objects and draws a pixel mask for each one. The most confident object's colour crop and mask are then sent to **Google Gemini**, which describes the object's condition and checks whether the mask covers it correctly. You can also label detections live and get a confusion matrix at the end of the session.
+A Robotics Lab course project on robot perception with **YOLO instance segmentation + Gemini**. A camera feed (or images / video) runs through **YOLO26n-seg**, which finds objects and draws a pixel mask for each one. The most confident object's colour crop and mask are then sent to **Google Gemini**, which describes the object's condition and checks whether the mask covers it correctly. You can also label detections live and get a confusion matrix at the end of the session.
 
 <p align="center">
   <img src="images/overview.jpg" alt="YOLO segmentation results on the test images" width="820">
